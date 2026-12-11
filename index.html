@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration &amp; Application Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="portal-header">
+      <div class="header-badge">Academic Session 2026&ndash;27</div>
+      <h1>Student Registration &amp; Application Form</h1>
+      <p>Complete all required fields carefully. Your formatted application summary will be displayed upon successful submission.</p>
+    </header>
+    <main class="card">
+      <div class="progress-section" aria-live="polite">
+        <div class="progress-header">
+          <span class="progress-label">Form Completion</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div id="formAlert" class="form-alert" role="alert" style="display: none;"></div>
+        <form id="registrationForm" action="submit.php" method="POST" novalidate>
+          <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">1</span>
+            Personal Details
+          </h2>
+            <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="full_name">Full Name <span class="required">*</span></label>
+              <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                placeholder="e.g., Aarav Sharma"
+                autocomplete="name"
+                required
+              />
+              <small class="error-message" id="err-full_name"></small>
+            </div>
+              <div class="form-group">
+              <label for="email">Email Address <span class="required">*</span></label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="e.g., aarav.sharma@example.com"
+                autocomplete="email"
+                required
+              />
+              <small class="error-message" id="err-email"></small>
+            </div>
+              <div class="form-group">
+              <label for="phone">Mobile Number <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                placeholder="10-digit mobile number"
+                maxlength="10"
+                autocomplete="tel"
+                required
+              />
+              <small class="error-message" id="err-phone"></small>
+            </div>
+               <div class="form-group">
+              <label for="dob">Date of Birth <span class="required">*</span></label>
+              <input
+                type="date"
+                id="dob"
+                name="dob"
+                required
+              />
+              <small class="field-hint" id="agePreview"></small>
+              <small class="error-message" id="err-dob"></small>
+            </div>
+              <div class="form-group">
+              <label>Gender <span class="required">*</span></label>
+              <div class="radio-group" id="genderGroup">
+                <label class="pill-option">
+                  <input type="radio" name="gender" value="Male" required />
+                  <span>Male</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="gender" value="Female" />
+                  <span>Female</span>
+                </label>
+                <label class="pill-option">
+                  <input type="radio" name="gender" value="Other" />
+                  <span>Other</span>
+                </label>
+              </div>
+              <small class="error-message" id="err-gender"></small>
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">2</span>
+            Academic Information
+          </h2>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="usn">USN / Roll Number <span class="optional">(Optional)</span></label>
+              <input
+                type="text"
+                id="usn"
+                name="usn"
+                placeholder="e.g., 1AB23CS045"
+                maxlength="20"  />
+              <small class="error-message" id="err-usn"></small>
+            </div>
+            <div class="form-group">
+              <label for="program">Program Applied For <span class="required">*</span></label>
+              <select id="program" name="program" required>
+                <option value="">-- Select Program --</option>
+                <option value="B.E. / B.Tech">B.E. / B.Tech</option>
+                <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+                <option value="B.Sc (Computer Science)">B.Sc (Computer Science)</option>
+                <option value="M.Tech">M.Tech</option>
+                <option value="MCA">MCA (Master of Computer Applications)</option>
+              </select>
+              <small class="error-message" id="err-program"></small>
+            </div>
+            <div class="form-group">
+              <label for="department">Department / Branch <span class="required">*</span></label>
+              <select id="department" name="department" required>
+                <option value="">-- Select Department --</option>
+                <option value="Computer Science & Engineering">Computer Science &amp; Engineering</option>
+                <option value="Information Science & Engineering">Information Science &amp; Engineering</option>
+                <option value="Artificial Intelligence & Machine Learning">Artificial Intelligence &amp; Machine Learning</option>
+                <option value="Electronics & Communication">Electronics &amp; Communication</option>
+                <option value="Mechanical Engineering">Mechanical Engineering</option>
+                <option value="Civil Engineering">Civil Engineering</option>
+              </select>
+              <small class="error-message" id="err-department"></small>
+            </div>
+            <div class="form-group">
+              <label for="semester">Semester / Year <span class="required">*</span></label>
+              <select id="semester" name="semester" required>
+                <option value="">-- Select Semester --</option>
+                <option value="1st Semester">1st Semester</option>
+                <option value="2nd Semester">2nd Semester</option>
+                <option value="3rd Semester">3rd Semester</option>
+                <option value="4th Semester">4th Semester</option>
+                <option value="5th Semester">5th Semester</option>
+                <option value="6th Semester">6th Semester</option>
+                <option value="7th Semester">7th Semester</option>
+                <option value="8th Semester">8th Semester</option>
+              </select>
+              <small class="error-message" id="err-semester"></small>
+            </div>
+            <div class="form-group">
+              <label for="percentage">Previous Qualifying Score (% / CGPA) <span class="required">*</span></label>
+              <input
+                type="text"
+                id="percentage"
+                name="percentage"
+                placeholder="e.g., 85.5% or 7.7 CGPA"
+                maxlength="15"
+                required
+              />
+              <small class="error-message" id="err-percentage"></small>
+            </div>
+            <div class="form-group full-width">
+              <label>Technical Skills <span class="optional">(Select all that apply)</span></label>
+              <div class="checkbox-group">
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="HTML" />
+                  <span>HTML</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="CSS" />
+                  <span>CSS</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="JavaScript" />
+                  <span>JavaScript</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="jQuery" />
+                  <span>jQuery</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="PHP" />
+                  <span>PHP</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="C Programming" />
+                  <span>C Programming</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="Python" />
+                  <span>Python</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="Java" />
+                  <span>Java</span>
+                </label>
+                <label class="pill-option">
+                  <input type="checkbox" name="skills[]" value="SQL & Databases" />
+                  <span>SQL &amp; Databases</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="form-section">
+          <h2 class="section-title">
+            <span class="section-num">3</span>
+            Residential Address
+          </h2>
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <div class="label-row">
+                <label for="address">Street Address <span class="required">*</span></label>
+                <span class="char-count" id="addressCount">0 / 250</span>
+              </div>
+              <textarea
+                id="address"
+                name="address"
+                rows="3"
+                maxlength="250"
+                placeholder="House/Flat No., Street, Locality"
+                required
+              ></textarea>
+              <small class="error-message" id="err-address"></small>
+            </div>
+            <div class="form-group">
+              <label for="city">City <span class="required">*</span></label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                placeholder="e.g., Bengaluru"
+                required
+              />
+              <small class="error-message" id="err-city"></small>
+            </div>
+            <div class="form-group">
+              <label for="state">State <span class="required">*</span></label>
+              <input
+                type="text"
+                id="state"
+                name="state"
+                placeholder="e.g., Karnataka"
+                required
+              />
+              <small class="error-message" id="err-state"></small>
+            </div>
+            <div class="form-group">
+              <label for="pincode">PIN / ZIP Code <span class="required">*</span></label>
+              <input
+                type="text"
+                id="pincode"
+                name="pincode"
+                placeholder="6-digit PIN code"
+                maxlength="6"
+                required
+              />
+              <small class="error-message" id="err-pincode"></small>
+            </div>
+          </div>
+        </section>
+        <section class="form-section declaration-section">
+          <label class="declaration-box" for="declaration">
+            <input type="checkbox" id="declaration" name="declaration" value="Agreed" required />
+            <span>
+              I hereby declare that the information provided above is true and accurate to the best of my knowledge.
+            </span>
+          </label>
+          <small class="error-message" id="err-declaration"></small>
+        </section>
+        <div class="form-actions">
+          <button type="reset" id="resetBtn" class="btn btn-secondary">Reset Form</button>
+          <button type="submit" id="submitBtn" class="btn btn-primary">Submit Application</button>
+        </div>
+      </form>
+    </main>
+    <footer class="portal-footer">
+      <p>Student Registration Portal &bull; Built with HTML5, CSS3, JavaScript, jQuery &amp; PHP</p>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
